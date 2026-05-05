@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Pantalla de acceso */
+#login {
+    text-align: center;
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4d88;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Carta */
+#carta {
+    display: none;
+    width: 90%;
+    max-width: 600px;
+    background: white;
+    color: #333;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+    from {transform: scale(0.8); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+h1 {
+    color: #ff4d88;
+}
+
+p {
+    font-size: 18px;
+}
+
+/* Galería */
+.galeria img {
+    width: 150px;
+    margin: 10px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.galeria img:hover {
+    transform: scale(1.1);
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+    <h2>💌 Ingresa nuestra contraseña</h2>
+    <input type="password" id="clave">
+    <br>
+    <button onclick="verificar()">Abrir carta 💖</button>
+</div>
+
+<!-- CARTA -->
+<div id="carta">
+    <h1>Para mi amor 💕</h1>
+
+    <p>
+        Desde que llegaste a mi vida, todo es más bonito.  
+        Gracias por cada momento, cada risa y cada recuerdo.  
+        Eres lo mejor que me ha pasado ❤️
+    </p>
+
+    <button onclick="reproducirMusica()">🎵 Reproducir música</button>
+
+    <div class="galeria">
+        <img src="foto1.JPEG">
+        <img src="foto2.JPEG">
+        <img src="foto3.JPEG">
+    </div>
+</div>
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function verificar(){
+    let clave = document.getElementById("clave").value;
+
+    if(clave === "TEAMO123"){
+        document.getElementById("login").style.display = "none";
+        document.getElementById("carta").style.display = "block";
+    } else {
+        alert("Contraseña incorrecta 😢");
+    }
+}
+
+function reproducirMusica(){
+    document.getElementById("musica").play();
+}
+</script>
+
+</body>
+</html>
